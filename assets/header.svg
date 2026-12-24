@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace">
+  <style>
+    .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .type { animation: fade .8s ease .3s both; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+  </style>
+  <defs>
+    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity=".02"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="249" rx="12" fill="#0d0d10" stroke="#26262e"/>
+  <path d="M12.5 .5 h875 a12 12 0 0 1 12 12 v23 h-899 v-23 a12 12 0 0 1 12 -12z" fill="#15151a"/>
+  <line x1="0" y1="35.5" x2="900" y2="35.5" stroke="#26262e"/>
+  <circle cx="22" cy="18" r="6" fill="#f87171"/>
+  <circle cx="42" cy="18" r="6" fill="#fcd34d"/>
+  <circle cx="62" cy="18" r="6" fill="#86efac"/>
+  <text x="450" y="22" text-anchor="middle" font-size="12" fill="#6b6b78">vicieu@vicieu: ~</text>
+
+  <text x="32" y="72" font-size="14" fill="#6b6b78"><tspan fill="#ff5f9e">vicieu@vicieu</tspan> : <tspan fill="#a78bfa">~</tspan> $ <tspan fill="#e6e6ee">whoami</tspan></text>
+
+  <text x="32" y="132" font-size="48" font-weight="700" fill="#e6e6ee" letter-spacing="1">vicieu<tspan fill="#ff5f9e">.</tspan></text>
+  <text x="32" y="162" font-size="14" fill="#6b6b78">Dev, créateur, passionné tech.</text>
+  <text class="type" x="32" y="200" font-size="14" fill="#cfcfd6"><tspan fill="#ff5f9e">&gt;</tspan> bots discord, apps web, sites et outils perso<tspan class="caret" fill="#ff5f9e">█</tspan></text>
+
+  <g font-size="14">
+    <text x="610" y="110"><tspan fill="#a78bfa">os     </tspan><tspan fill="#cfcfd6">Windows 11</tspan></text>
+    <text x="610" y="134"><tspan fill="#a78bfa">host   </tspan><tspan fill="#cfcfd6">vicieu.com</tspan></text>
+    <text x="610" y="158"><tspan fill="#a78bfa">shell  </tspan><tspan fill="#cfcfd6">pwsh 7</tspan></text>
+    <text x="610" y="182"><tspan fill="#a78bfa">projets</tspan><tspan fill="#cfcfd6"> 6 · 4 en ligne</tspan></text>
+  </g>
+  <rect width="900" height="250" rx="12" fill="url(#scan)" pointer-events="none"/>
+</svg>
