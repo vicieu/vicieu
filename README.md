@@ -11,7 +11,7 @@
 
 <table>
   <tr>
-    <td width="50%"><a href="https://vxbot.vicieu.com"><img src="assets/vxbot.svg" width="100%" alt="VXBot"></a></td>
+    <td width="50%"><a href="https://www.vxbot.fr"><img src="assets/vxbot.svg" width="100%" alt="VXBot"></a></td>
     <td width="50%"><a href="https://undercover.vicieu.com"><img src="assets/intrus.svg" width="100%" alt="L'Intrus"></a></td>
   </tr>
   <tr>
@@ -20,10 +20,14 @@
   </tr>
   <tr>
     <td width="50%"><img src="assets/streak.svg" width="100%" alt="Streak Restore"></td>
-    <td width="50%"><a href="https://vicieu.com"><img src="assets/site.svg" width="100%" alt="vicieu.com"></a></td>
+    <td width="50%"><a href="https://github.com/vicieu/vicetify-releases"><img src="assets/vicetify.svg" width="100%" alt="Vicetify"></a></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="assets/vicelearn.svg" width="50%" alt="ViceLearn"></td>
+    <td width="50%"><a href="https://github.com/vicieu/Toggle120Hz"><img src="assets/toggle120hz.svg" width="100%" alt="Toggle120Hz"></a></td>
+    <td width="50%"><img src="assets/vicelearn.svg" width="100%" alt="ViceLearn"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><a href="https://vicieu.com"><img src="assets/site.svg" width="50%" alt="vicieu.com"></a></td>
   </tr>
 </table>
 

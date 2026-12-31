@@ -55,7 +55,7 @@ const header = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250"
     <text x="610" y="110"><tspan fill="${C.violet}">os     </tspan><tspan fill="${C.text}">Windows 11</tspan></text>
     <text x="610" y="134"><tspan fill="${C.violet}">host   </tspan><tspan fill="${C.text}">vicieu.com</tspan></text>
     <text x="610" y="158"><tspan fill="${C.violet}">shell  </tspan><tspan fill="${C.text}">pwsh 7</tspan></text>
-    <text x="610" y="182"><tspan fill="${C.violet}">projets</tspan><tspan fill="${C.text}"> 7 · 4 en ligne</tspan></text>
+    <text x="610" y="182"><tspan fill="${C.violet}">projets</tspan><tspan fill="${C.text}"> 9 · 4 en ligne</tspan></text>
   </g>
   <rect width="900" height="250" rx="12" fill="url(#scan)" pointer-events="none"/>
 </svg>
@@ -64,7 +64,7 @@ fs.writeFileSync(path.join(out, 'assets', 'header.svg'), header);
 
 // ── cartes projets ──
 const projects = [
-  { id: 'vxbot', n: '01', status: 'online', name: 'VXBot', url: 'vxbot.vicieu.com', href: 'https://vxbot.vicieu.com',
+  { id: 'vxbot', n: '01', status: 'online', name: 'VXBot', url: 'vxbot.fr', href: 'https://www.vxbot.fr',
     desc: "Le gardien de nuit de ton serveur Discord : antiraid, modération, niveaux, tickets, sondages, alertes YouTube / Twitch. Tout se règle avec /setup ou depuis le dashboard.",
     tags: ['node.js', 'discord.js', 'dashboard'], cta: 'recruter le gardien →' },
   { id: 'intrus', n: '02', status: 'online', name: "L'Intrus", url: 'undercover.vicieu.com', href: 'https://undercover.vicieu.com',
@@ -79,19 +79,27 @@ const projects = [
   { id: 'streak', n: '05', status: 'private', name: 'Streak Restore', url: 'streak-restore', href: null,
     desc: "Récupère une flamme Snapchat perdue : tu tapes le pseudo d'un ami, le formulaire de l'assistance s'ouvre déjà rempli. Il reste le captcha et « Envoyer ».",
     tags: ['bun', 'typescript', 'puppeteer'], cta: 'privé' },
-  { id: 'site', n: '06', status: 'online', name: 'vicieu.com', url: 'vicieu.com', href: 'https://vicieu.com',
-    desc: "Mon site perso : un faux terminal en un seul fichier HTML, sans framework, avec mon statut Discord en direct.",
-    tags: ['html', 'css', 'js'], cta: 'visiter →' },
-  { id: 'vicelearn', n: '07', status: 'private', name: 'ViceLearn', url: 'vicelearn', href: null,
+  { id: 'vicetify', n: '06', status: 'private', name: 'Vicetify', url: 'vicetify', href: 'https://github.com/vicieu/vicetify-releases',
+    desc: "Client Spotify de bureau qui démarre vite et consomme peu : coque Rust autour du lecteur officiel, paroles synchronisées, effets sonores, écoute à plusieurs.",
+    tags: ['rust', 'html', 'css', 'js'], cta: 'télécharger →' },
+  { id: 'toggle120hz', n: '07', status: 'opensource', name: 'Toggle120Hz', url: 'toggle120hz', href: 'https://github.com/vicieu/Toggle120Hz',
+    desc: "Un clic : FPS bloqués à 120 sur les cartes NVIDIA. Un autre clic : retour à ton réglage d'avant. Un exe de 20 Ko, rien qui tourne en fond.",
+    tags: ['c#', 'nvapi', 'windows'], cta: 'voir le code →' },
+  { id: 'vicelearn', n: '08', status: 'private', name: 'ViceLearn', url: 'vicelearn', href: null,
     desc: "Site de cours en français pour apprendre six logiciels de création, de Lightroom à DaVinci Resolve : un guide débutant et un cours pro chacun, plus un grand projet.",
     tags: ['html', 'css', 'js'], cta: 'privé' },
+  { id: 'site', n: '09', status: 'online', name: 'vicieu.com', url: 'vicieu.com', href: 'https://vicieu.com',
+    desc: "Mon site perso : un faux terminal en un seul fichier HTML, sans framework, avec mon statut Discord en direct.",
+    tags: ['html', 'css', 'js'], cta: 'visiter →' },
 ];
 
 const W = 440, H = 240;
 for (const p of projects) {
-  const online = p.status === 'online';
+  const libre = p.status === 'opensource';
+  const online = p.status === 'online' || libre;
   const sCol = online ? C.green : C.yellow;
-  const sTxt = online ? 'en ligne' : 'privé';
+  const sTxt = libre ? 'open source' : online ? 'en ligne' : 'privé';
+  const sX = libre ? W - 113 : W - 92; // « open source » est plus long
   const lines = wrap(p.desc, 52).slice(0, 4);
   let tx = 24;
   const tags = p.tags.map(t => {
@@ -105,8 +113,8 @@ for (const p of projects) {
   <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${C.surface}" stroke="${C.border}"/>
   <rect width="${W}" height="3" fill="${online ? C.pink : C.violet}" opacity=".9" clip-path="url(#c)"/>
   <text x="24" y="36" font-size="11" fill="${C.dim}" letter-spacing="1.5">PROJET ${p.n}</text>
-  <circle class="dot" cx="${W - 92}" cy="32" r="4" fill="${sCol}"/>
-  <text x="${W - 82}" y="36" font-size="12" fill="${sCol}">${sTxt}</text>
+  <circle class="dot" cx="${sX}" cy="32" r="4" fill="${sCol}"/>
+  <text x="${sX + 10}" y="36" font-size="12" fill="${sCol}">${sTxt}</text>
   <text x="24" y="72" font-size="24" font-weight="700" fill="${C.white}">${esc(p.name)}</text>
   <text x="24" y="94" font-size="12" fill="${C.blue}">${esc(p.url)}</text>
   ${lines.map((l, i) => `<text x="24" y="${122 + i * 17}" font-size="12" fill="${C.dim}">${esc(l)}</text>`).join('\n  ')}

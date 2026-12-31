@@ -30,7 +30,7 @@
     <text x="610" y="110"><tspan fill="#a78bfa">os     </tspan><tspan fill="#cfcfd6">Windows 11</tspan></text>
     <text x="610" y="134"><tspan fill="#a78bfa">host   </tspan><tspan fill="#cfcfd6">vicieu.com</tspan></text>
     <text x="610" y="158"><tspan fill="#a78bfa">shell  </tspan><tspan fill="#cfcfd6">pwsh 7</tspan></text>
-    <text x="610" y="182"><tspan fill="#a78bfa">projets</tspan><tspan fill="#cfcfd6"> 7 · 4 en ligne</tspan></text>
+    <text x="610" y="182"><tspan fill="#a78bfa">projets</tspan><tspan fill="#cfcfd6"> 9 · 4 en ligne</tspan></text>
   </g>
   <rect width="900" height="250" rx="12" fill="url(#scan)" pointer-events="none"/>
 </svg>
