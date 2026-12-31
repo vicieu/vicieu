@@ -22,6 +22,9 @@
     <td width="50%"><img src="assets/streak.svg" width="100%" alt="Streak Restore"></td>
     <td width="50%"><a href="https://vicieu.com"><img src="assets/site.svg" width="100%" alt="vicieu.com"></a></td>
   </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="assets/vicelearn.svg" width="50%" alt="ViceLearn"></td>
+  </tr>
 </table>
 
 ### `$ cat stack.txt`

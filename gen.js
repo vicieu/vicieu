@@ -55,7 +55,7 @@ const header = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250"
     <text x="610" y="110"><tspan fill="${C.violet}">os     </tspan><tspan fill="${C.text}">Windows 11</tspan></text>
     <text x="610" y="134"><tspan fill="${C.violet}">host   </tspan><tspan fill="${C.text}">vicieu.com</tspan></text>
     <text x="610" y="158"><tspan fill="${C.violet}">shell  </tspan><tspan fill="${C.text}">pwsh 7</tspan></text>
-    <text x="610" y="182"><tspan fill="${C.violet}">projets</tspan><tspan fill="${C.text}"> 6 · 4 en ligne</tspan></text>
+    <text x="610" y="182"><tspan fill="${C.violet}">projets</tspan><tspan fill="${C.text}"> 7 · 4 en ligne</tspan></text>
   </g>
   <rect width="900" height="250" rx="12" fill="url(#scan)" pointer-events="none"/>
 </svg>
@@ -82,6 +82,9 @@ const projects = [
   { id: 'site', n: '06', status: 'online', name: 'vicieu.com', url: 'vicieu.com', href: 'https://vicieu.com',
     desc: "Mon site perso : un faux terminal en un seul fichier HTML, sans framework, avec mon statut Discord en direct.",
     tags: ['html', 'css', 'js'], cta: 'visiter →' },
+  { id: 'vicelearn', n: '07', status: 'private', name: 'ViceLearn', url: 'vicelearn', href: null,
+    desc: "Site de cours en français pour apprendre six logiciels de création, de Lightroom à DaVinci Resolve : un guide débutant et un cours pro chacun, plus un grand projet.",
+    tags: ['html', 'css', 'js'], cta: 'privé' },
 ];
 
 const W = 440, H = 240;
@@ -115,12 +118,15 @@ for (const p of projects) {
 }
 
 // ── README ──
-const cell = p => {
-  const img = `<img src="assets/${p.id}.svg" width="100%" alt="${p.name}">`;
-  return `<td width="50%">${p.href ? `<a href="${p.href}">${img}</a>` : img}</td>`;
+const cell = (p, seul) => {
+  const img = `<img src="assets/${p.id}.svg" width="${seul ? '50%' : '100%'}" alt="${p.name}">`;
+  return `<td ${seul ? 'colspan="2" align="center"' : 'width="50%"'}>${p.href ? `<a href="${p.href}">${img}</a>` : img}</td>`;
 };
 const rows = [];
-for (let i = 0; i < projects.length; i += 2) rows.push(`  <tr>\n    ${cell(projects[i])}\n    ${cell(projects[i + 1])}\n  </tr>`);
+for (let i = 0; i < projects.length; i += 2) {
+  const paire = projects.slice(i, i + 2); // nombre impair : la dernière carte est centrée
+  rows.push(`  <tr>\n${paire.map(p => `    ${cell(p, paire.length === 1)}`).join('\n')}\n  </tr>`);
+}
 
 const badge = (label, color, logo, href) =>
   `<a href="${href}"><img src="https://img.shields.io/badge/${encodeURIComponent(label)}-15151a?style=for-the-badge&logo=${logo}&logoColor=${color.slice(1)}&labelColor=15151a" alt="${label}"></a>`;
